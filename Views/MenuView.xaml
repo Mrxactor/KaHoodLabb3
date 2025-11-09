@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="KaHoodLabb3.Views.MenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="400"
+             d:DesignWidth="400"
+             Background="LightYellow">
+
+    <Grid Margin="20">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="200">
+            <!-- Alla element får jämna marginaler -->
+            <StackPanel.Resources>
+                <Style TargetType="FrameworkElement">
+                    <Setter Property="Margin" Value="0,6,0,6"/>
+                </Style>
+            </StackPanel.Resources>
+
+            <TextBlock Text="KaHood"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <Button Content="Spela Quiz" Click="PlayClick" Height="35"/>
+            <Button Content="Skapa Quiz" Click="CreateClick" Height="35"/>
+            <Button Content="Redigera Quiz" Click="EditClick" Height="35"/>
+            <Button Content="Avsluta" Click="ExitClick" Height="35"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

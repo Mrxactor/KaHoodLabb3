@@ -1,0 +1,141 @@
+﻿<UserControl x:Class="KaHoodLabb3.Views.PlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600"
+             d:DesignWidth="800"
+             Background="#FFF7F7F7">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🔹 Quizval -->
+        <StackPanel x:Name="QuizSelectionPanel"
+                    Grid.Row="0"
+                    Orientation="Vertical"
+                    Margin="0,0,0,20"
+                    HorizontalAlignment="Center">
+
+            <TextBlock Text="Välj ett quiz att spela:"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"
+                       HorizontalAlignment="Center"/>
+
+            <ComboBox x:Name="CategoryFilterBox"
+                      Width="250"
+                      Margin="0,0,0,10"
+                      SelectionChanged="CategoryFilterChanged">
+                <ComboBoxItem Content="Alla kategorier" IsSelected="True"/>
+            </ComboBox>
+
+            <ListBox x:Name="QuizList"
+                     Height="200"
+                     Width="400"
+                     Margin="0,0,0,10"
+                     SelectionMode="Single"
+                     BorderBrush="Gray"
+                     BorderThickness="1"
+                     FontSize="16"/>
+
+            <!-- 🔸 Starta och Tillbaka knappar -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Starta quiz"
+                        Width="160"
+                        Height="35"
+                        Click="StartQuizClick"
+                        FontSize="16"
+                        Margin="0,5,10,0"/>
+
+                <Button Content="Tillbaka till menyn"
+                        Width="160"
+                        Height="35"
+                        Click="BackToMenuClick"
+                        FontSize="16"
+                        Margin="0,5,0,0"
+                        Background="LightGray"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- 🔹 Quizspel -->
+        <Grid x:Name="QuizPanel" Grid.Row="1" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="QuestionText"
+                       Grid.Row="0"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"
+                       TextAlignment="Center"/>
+
+            <Image x:Name="QuestionImage"
+                   Grid.Row="1"
+                   Height="250"
+                   Stretch="Uniform"
+                   Visibility="Collapsed"
+                   Margin="0,0,0,10"
+                   HorizontalAlignment="Center"/>
+
+            <StackPanel x:Name="OptionsPanel"
+                        Grid.Row="2"
+                        Orientation="Vertical"
+                        Margin="0,0,0,10"
+                        HorizontalAlignment="Center"
+                        Width="400">
+
+                <Button x:Name="Option1"
+                        Content="Alternativ 1"
+                        Click="OptionClick"
+                        Margin="0,5"
+                        Padding="10"
+                        FontSize="18"/>
+
+                <Button x:Name="Option2"
+                        Content="Alternativ 2"
+                        Click="OptionClick"
+                        Margin="0,5"
+                        Padding="10"
+                        FontSize="18"/>
+
+                <Button x:Name="Option3"
+                        Content="Alternativ 3"
+                        Click="OptionClick"
+                        Margin="0,5"
+                        Padding="10"
+                        FontSize="18"/>
+            </StackPanel>
+
+            <TextBlock x:Name="ResultText"
+                       Grid.Row="3"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       Margin="0,10,0,0"/>
+
+            <Button x:Name="BackButton"
+                    Grid.Row="4"
+                    Content="Tillbaka till menyn"
+                    Click="BackToMenuClick"
+                    Visibility="Collapsed"
+                    HorizontalAlignment="Center"
+                    Padding="6,3"
+                    Margin="0,15,0,0"
+                    Width="140"
+                    Height="30"
+                    FontSize="14"
+                    Background="LightGray"/>
+        </Grid>
+    </Grid>
+</UserControl>

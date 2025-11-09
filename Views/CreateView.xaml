@@ -1,0 +1,77 @@
+﻿<UserControl x:Class="KaHoodLabb3.Views.CreateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="500"
+             d:DesignWidth="400"
+             Background="Beige">
+
+    <Grid Margin="20">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="350">
+            <StackPanel.Resources>
+                <Style TargetType="FrameworkElement">
+                    <Setter Property="Margin" Value="0,5,0,5"/>
+                </Style>
+            </StackPanel.Resources>
+
+            <TextBlock Text="Skapa nytt Quiz"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+
+            <!-- Namn på quiz -->
+            <TextBlock Text="Quiz-namn:"/>
+            <TextBox x:Name="QuizNameBox"/>
+
+            <!-- Frågetext -->
+            <TextBlock Text="Fråga:"/>
+            <TextBox x:Name="QuestionBox"/>
+
+            <!-- Kategori / ämne -->
+            <TextBlock Text="Kategori (ämne):"/>
+            <TextBox x:Name="CategoryBox"/>
+
+            <!-- Bild till frågan -->
+            <TextBlock Text="Bild (valfritt):"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBox x:Name="ImagePathBox" Width="200" IsReadOnly="True" Margin="0,0,10,0"/>
+                <Button Content="Välj bild" Click="SelectImageClick" Width="100"/>
+            </StackPanel>
+
+            <!-- Alternativ -->
+            <TextBlock Text="Alternativ 1:"/>
+            <TextBox x:Name="Option1Box"/>
+
+            <TextBlock Text="Alternativ 2:"/>
+            <TextBox x:Name="Option2Box"/>
+
+            <TextBlock Text="Alternativ 3:"/>
+            <TextBox x:Name="Option3Box"/>
+
+            <TextBlock Text="Vilket alternativ är rätt? (1–3)"/>
+            <TextBox x:Name="CorrectIndexBox" Width="50"/>
+
+            <!-- Knappar -->
+            <Button Content="Lägg till fråga" Click="AddQuestionClick" Height="35" Margin="0,10,0,0"/>
+            <Button Content="Spara Quiz" Click="SaveQuizClick" Height="35"/>
+
+            <!--Tillbaka till menyn -->
+
+            <Button Content="Tillbaka till menyn"
+                    Click="GoBackClick"
+                    Height="35"
+                    Margin="0,10,0,0"
+                    Background="LightGray"/>
+            
+            <!-- Status Meddelande-->
+            <TextBlock x:Name="StatusText"
+                       Foreground="Green"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       Margin="0,10,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
